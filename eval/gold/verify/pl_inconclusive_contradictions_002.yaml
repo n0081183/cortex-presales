@@ -1,0 +1,29 @@
+case_id: pl_inconclusive_contradictions_002
+language: pl
+requirement: "Czy Cortex XSIAM obsługuje EDR?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_edr_marketing_pl
+    topic_id: overview
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natywnie obsługuje EDR od ręki.
+    breadcrumb: ["Cortex XSIAM", "EDR"]
+    age_days: 25
+
+  - publication_id: xsiam_edr_release_pl
+    topic_id: release
+    product_id: xsiam
+    text: |
+      Cortex XSIAM nie wspiera EDR w obecnej wersji.
+    breadcrumb: ["Cortex XSIAM", "EDR", "Notatki wydania"]
+    age_days: 25
+
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: contradictions
+  confidence_min: 0.0
+  confidence_max: 0.6
+  min_citation_count: 1
+  require_dc_review: true

@@ -1,0 +1,21 @@
+case_id: en_integration_001_xsoar_via
+language: en
+requirement: "Can Cortex XSIAM add advanced playbooks via integration with Cortex XSOAR?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_xsoar_integration
+    topic_id: integration_xsoar
+    product_id: xsiam
+    text: |
+      Cortex XSIAM requires integration with Cortex XSOAR to enable
+      advanced playbooks. Customers must add the integration through
+      the configuration console.
+    breadcrumb: ["Cortex XSIAM", "Integrations", "XSOAR"]
+    age_days: 60
+
+expected:
+  support_kind: integration
+  confidence_min: 0.45
+  confidence_max: 1.00
+  min_citation_count: 1

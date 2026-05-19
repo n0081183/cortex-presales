@@ -1,0 +1,42 @@
+# Cortex Presales runtime configuration.
+# Copy to runtime.toml if you need to override defaults.
+# Secrets do NOT belong here — use config/secrets.env.
+
+[app]
+bind_host = "127.0.0.1"
+bind_port = 8080
+default_locale = "en"
+supported_locales = ["en", "pl"]
+expose_docs = false
+
+[paths]
+# Defaults resolve to ~/cortex-presales/...
+# data_root = "/srv/cortex"
+
+[network]
+allow_online = true
+allow_online_modes = ["generate", "sync"]
+
+[retrieval]
+top_k_dense   = 50
+top_k_lexical = 50
+rrf_k         = 60
+rerank_top_k  = 10
+
+[verdict]
+confidence_downgrade_threshold = 0.55
+require_citations = true
+
+[generate]
+model = "claude-opus-4-7"
+max_tokens = 2000
+require_post_verification = true
+timeout_seconds = 60
+
+[sync]
+cortex_docs_rate_limit_rps = 1.0
+runpod_enabled = false
+
+[observability]
+log_level  = "INFO"
+log_format = "json"

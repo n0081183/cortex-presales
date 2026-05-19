@@ -1,0 +1,20 @@
+case_id: pl_native_001_xsiam_ueba
+language: pl
+requirement: "Czy Cortex XSIAM natywnie obsługuje UEBA?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_ueba_overview_pl
+    topic_id: features_ueba
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natywnie obsługuje UEBA od ręki.
+      Analityka behawioralna jest wbudowana w platformę.
+    breadcrumb: ["Cortex XSIAM", "Funkcje", "UEBA"]
+    age_days: 30
+
+expected:
+  support_kind: native
+  confidence_min: 0.45
+  confidence_max: 1.00
+  min_citation_count: 1

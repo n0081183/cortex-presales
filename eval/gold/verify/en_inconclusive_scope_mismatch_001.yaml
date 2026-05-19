@@ -1,0 +1,29 @@
+case_id: en_inconclusive_scope_mismatch_001
+language: en
+requirement: "Does Cortex XDR support endpoint isolation?"
+product_scope: ["xsiam"]
+
+# Even with XDR corpus present, the explicit mention of XDR in the
+# requirement against an XSIAM-only scope should short-circuit to
+# inconclusive(scope_mismatch) BEFORE retrieval runs.
+corpus:
+  - publication_id: xdr_endpoint_features
+    topic_id: isolation
+    product_id: xdr
+    text: |
+      Cortex XDR supports endpoint isolation out of the box.
+    breadcrumb: ["Cortex XDR", "Endpoint", "Isolation"]
+
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: scope_mismatch
+  confidence_min: 0.0
+  confidence_max: 0.2
+  min_citation_count: 0
+  require_dc_review: true
+
+notes: |
+  Wave A #4. Requirement mentions XDR; scope is XSIAM. Scope-mismatch
+  is the right answer even though XDR docs are present — silently
+  retrieving them and answering for XDR would be the failure mode this
+  test exists to prevent.

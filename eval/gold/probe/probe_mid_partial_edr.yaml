@@ -1,0 +1,17 @@
+case_id: probe_mid_partial_edr
+language: en
+requirement: "Does Cortex XSIAM provide complete EDR coverage?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: edr_partial
+    topic_id: coverage
+    product_id: xsiam
+    text: "Cortex XSIAM provides limited EDR coverage in certain environments. Some EDR features are restricted to particular agent versions."
+    breadcrumb: ["Cortex XSIAM", "EDR"]
+    age_days: 60
+expected:
+  support_kind: partial
+  confidence_min: 0.30
+  confidence_max: 0.70
+  min_citation_count: 1
+notes: "Two hedged statements. Expected mid confidence — uncertainty IS the right answer."

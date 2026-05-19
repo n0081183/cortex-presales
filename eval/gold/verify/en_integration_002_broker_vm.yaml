@@ -1,0 +1,21 @@
+case_id: en_integration_002_broker_vm
+language: en
+requirement: "Does Cortex XSIAM need the Broker VM for on-premise data ingestion?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_onprem_ingestion
+    topic_id: data_ingestion
+    product_id: xsiam
+    text: |
+      For on-premise sources, Cortex XSIAM requires integration with
+      a Broker VM intermediary component. Customers need to deploy the
+      Broker VM to integrate on-premise data flows.
+    breadcrumb: ["Cortex XSIAM", "Data Ingestion"]
+    age_days: 75
+
+expected:
+  support_kind: integration
+  confidence_min: 0.45
+  confidence_max: 1.00
+  min_citation_count: 1

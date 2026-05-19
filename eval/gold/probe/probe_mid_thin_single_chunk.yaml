@@ -1,0 +1,17 @@
+case_id: probe_mid_thin_single_chunk
+language: en
+requirement: "Does Cortex XSIAM provide DLP capabilities?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: xsiam_dlp_thin
+    topic_id: dlp
+    product_id: xsiam
+    text: "Cortex XSIAM supports DLP."
+    breadcrumb: ["Cortex XSIAM", "Data Protection"]
+    age_days: 45
+expected:
+  support_kind: native
+  confidence_min: 0.30
+  confidence_max: 0.70
+  min_citation_count: 1
+notes: "One short chunk. Evidence is thin; model should reflect that in confidence."

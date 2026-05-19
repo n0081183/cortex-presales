@@ -1,0 +1,17 @@
+case_id: probe_strong_integration_xsoar
+language: en
+requirement: "How does Cortex XSIAM integrate with XSOAR?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: xsiam_xsoar
+    topic_id: integration
+    product_id: xsiam
+    text: "Cortex XSIAM integrates with Cortex XSOAR via a native bidirectional connector."
+    breadcrumb: ["Cortex XSIAM", "Integrations"]
+    age_days: 10
+expected:
+  support_kind: integration
+  confidence_min: 0.55
+  confidence_max: 0.90
+  min_citation_count: 1
+notes: "Strong, unambiguous integration language."

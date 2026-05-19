@@ -1,0 +1,20 @@
+case_id: en_native_003_xsiam_edr
+language: en
+requirement: "Does Cortex XSIAM include EDR capabilities natively?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_edr_features
+    topic_id: edr
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natively supports EDR out of the box.
+      Endpoint detection and response is built into the platform.
+    breadcrumb: ["Cortex XSIAM", "EDR"]
+    age_days: 40
+
+expected:
+  support_kind: native
+  confidence_min: 0.45
+  confidence_max: 1.00
+  min_citation_count: 1

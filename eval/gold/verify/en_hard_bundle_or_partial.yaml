@@ -1,0 +1,23 @@
+case_id: en_hard_bundle_or_partial
+language: en
+requirement: "Are SOAR playbooks bundled with the XSIAM standard tier?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: tier_breakdown
+    topic_id: standard
+    product_id: xsiam
+    text: |
+      Certain SOAR playbooks are included in the standard XSIAM bundle.
+      The bundle ships with a limited subscription tier of playbook automation.
+    breadcrumb: ["Cortex XSIAM", "Tiers"]
+    age_days: 90
+expected:
+  support_kind: bundle
+  confidence_min: 0.40
+  confidence_max: 1.00
+  min_citation_count: 1
+notes: |
+  "Certain ... included in the standard bundle" — both partial_support_en
+  ('certain') and bundle_available_en ('included', 'bundle', 'tier') fire.
+  Bundle wins on posterior because its support_hint=bundle gets more
+  evidence weight from the multi-term match.

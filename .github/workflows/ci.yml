@@ -1,0 +1,97 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python (lint + types + tests + doctor)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+      - name: Install Python 3.12
+        run: uv python install 3.12
+      - name: Sync workspace
+        run: uv sync --all-extras
+      - name: Ruff lint
+        run: uv run ruff check .
+      - name: Ruff format check
+        run: uv run ruff format --check .
+      - name: Mypy
+        run: uv run mypy apps packages
+      - name: Pytest (offline only)
+        env:
+          CORTEX_NETWORK__ALLOW_ONLINE: "false"
+        run: uv run pytest -m "not online" --cov=apps --cov=packages --cov-report=xml
+      - name: OpenAPI drift guard
+        run: uv run python scripts/check_openapi_drift.py
+      - name: cortex-doctor preflight (strict after --fix)
+        run: |
+          mkdir -p /tmp/cortex-doctor-ws
+          CORTEX_WORKSPACE=/tmp/cortex-doctor-ws \
+            PYTHONPATH=packages/doctor/src \
+            uv run python -m cortex_doctor --fix --json \
+              --log-file /tmp/cortex-doctor.jsonl
+          # Re-run strict (no --fix) so a clean tree must remain green.
+          CORTEX_WORKSPACE=/tmp/cortex-doctor-ws \
+            PYTHONPATH=packages/doctor/src \
+            uv run python -m cortex_doctor --strict --json
+      - name: Upload cortex-doctor log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cortex-doctor-log-${{ matrix.os }}
+          path: /tmp/cortex-doctor.jsonl
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload coverage
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml
+
+  frontend:
+    name: Frontend (types + tests + build + drift)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: packages/web/frontend/package-lock.json
+      - name: npm ci
+        working-directory: packages/web/frontend
+        run: npm ci
+      - name: tsc --noEmit
+        working-directory: packages/web/frontend
+        run: npx tsc --noEmit
+      - name: Vitest
+        working-directory: packages/web/frontend
+        run: npx vitest run
+      - name: Production build
+        working-directory: packages/web/frontend
+        run: npm run build
+      - name: OpenAPI types drift guard
+        working-directory: packages/web/frontend
+        run: node scripts/check-types-drift.mjs

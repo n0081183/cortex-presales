@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─────────────────────────────────────────────────────── */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Make focus rings consistent: 2px ring in accent color, never outline */
+*:focus {
+  outline: none;
+}
+*:focus-visible {
+  outline: 2px solid theme("colors.accent.600");
+  outline-offset: 1px;
+}
+
+/* Inputs should never grow beyond their container */
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+/* ─── Component classes ───────────────────────────────────────── */
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-1.5
+           text-sm font-medium rounded border
+           transition-colors focus-visible:ring-2
+           ring-accent-600 ring-offset-1 disabled:opacity-50
+           disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-accent-700 text-white border-accent-700
+           hover:bg-accent-800 hover:border-accent-800;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-zinc-800 border-zinc-300
+           hover:bg-zinc-50 hover:border-zinc-400;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-zinc-700 border-transparent
+           hover:bg-zinc-100;
+  }
+  .btn-danger {
+    @apply btn bg-white text-red-700 border-red-200
+           hover:bg-red-50 hover:border-red-300;
+  }
+
+  /* Inputs */
+  .input {
+    @apply block w-full px-3 py-1.5 text-sm
+           bg-white text-zinc-900 placeholder-zinc-400
+           border border-zinc-300 rounded
+           focus:border-accent-600 focus:ring-1 focus:ring-accent-600;
+  }
+  .textarea {
+    @apply input min-h-[120px] resize-y leading-relaxed;
+  }
+  .select {
+    @apply input pr-8;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white border border-zinc-200 rounded-md;
+  }
+  .card-header {
+    @apply px-4 py-3 border-b border-zinc-200 flex items-center
+           justify-between;
+  }
+  .card-body {
+    @apply p-4;
+  }
+
+  /* Tables */
+  .data-table {
+    @apply w-full text-sm border-collapse;
+  }
+  .data-table thead {
+    @apply bg-zinc-50 sticky top-0 z-10;
+  }
+  .data-table th {
+    @apply px-3 py-2 text-left font-medium text-zinc-600
+           border-b border-zinc-200 select-none;
+  }
+  .data-table th[role="button"] {
+    @apply cursor-pointer hover:bg-zinc-100;
+  }
+  .data-table td {
+    @apply px-3 py-2 border-b border-zinc-100 align-top;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-zinc-50;
+  }
+
+  /* Labels */
+  .label {
+    @apply block text-xs font-medium text-zinc-700 mb-1;
+  }
+  .label-required::after {
+    content: " *";
+    @apply text-red-700;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-medium
+           rounded border;
+  }
+  .badge-native {
+    @apply badge bg-emerald-50 text-emerald-800 border-emerald-200;
+  }
+  .badge-addon {
+    @apply badge bg-sky-50 text-sky-800 border-sky-200;
+  }
+  .badge-unsupported {
+    @apply badge bg-red-50 text-red-800 border-red-200;
+  }
+  .badge-inconclusive {
+    @apply badge bg-zinc-100 text-zinc-700 border-zinc-300;
+  }
+
+  /* Banners */
+  .banner {
+    @apply px-4 py-2.5 text-sm border;
+  }
+  .banner-warning {
+    @apply banner bg-amber-50 text-amber-900 border-amber-200;
+  }
+  .banner-info {
+    @apply banner bg-sky-50 text-sky-900 border-sky-200;
+  }
+  .banner-error {
+    @apply banner bg-red-50 text-red-900 border-red-200;
+  }
+
+  /* Skeleton */
+  .skeleton {
+    @apply bg-zinc-200 animate-pulse rounded;
+  }
+}
+
+/* ─── Reduced motion ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

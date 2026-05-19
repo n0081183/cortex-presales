@@ -1,0 +1,19 @@
+case_id: en_hard_partial_supports_most
+language: en
+requirement: "Does Cortex XSIAM provide complete EDR coverage?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: edr_scope
+    topic_id: coverage
+    product_id: xsiam
+    text: |
+      Cortex XSIAM provides partial EDR coverage for certain environments.
+      The platform supports limited EDR features in the current release.
+    breadcrumb: ["Cortex XSIAM", "EDR"]
+    age_days: 60
+expected:
+  support_kind: partial
+  confidence_min: 0.40
+  confidence_max: 0.95
+  min_citation_count: 1
+notes: "Two qualified statements; both partial_support_en fires. Confidence reflects evidence strength."

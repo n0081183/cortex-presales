@@ -1,0 +1,15 @@
+# RunPod RTX 5090 reindex tier — v2. Scaffold only; not exercised in v1.
+FROM nvidia/cuda:12.4.0-runtime-ubuntu22.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.12 python3.12-venv python3-pip curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . /app
+
+RUN python3.12 -m venv /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir uv \
+    && /opt/venv/bin/uv sync --frozen --extra cuda || true
+
+ENTRYPOINT ["/opt/venv/bin/python", "infra/runpod/reindex.sh"]

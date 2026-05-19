@@ -1,0 +1,23 @@
+case_id: probe_strong_native_ueba
+language: en
+requirement: "Does Cortex XSIAM provide UEBA natively?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: xsiam_ueba_a
+    topic_id: ueba
+    product_id: xsiam
+    text: "Cortex XSIAM natively supports UEBA out of the box."
+    breadcrumb: ["Cortex XSIAM", "UEBA"]
+    age_days: 14
+  - publication_id: xsiam_ueba_b
+    topic_id: ueba_detail
+    product_id: xsiam
+    text: "UEBA is included in the XSIAM standard tier with full coverage."
+    breadcrumb: ["Cortex XSIAM", "UEBA"]
+    age_days: 21
+expected:
+  support_kind: native
+  confidence_min: 0.70
+  confidence_max: 0.95
+  min_citation_count: 1
+notes: "Two agreeing recent chunks. Model should be confident."

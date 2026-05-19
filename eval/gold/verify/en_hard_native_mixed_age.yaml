@@ -1,0 +1,25 @@
+case_id: en_hard_native_mixed_age
+language: en
+requirement: "Does Cortex XSIAM provide SOAR natively?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: ancient_announcement
+    topic_id: soar
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natively supports SOAR out of the box.
+    breadcrumb: ["Cortex XSIAM", "Archive"]
+    age_days: 730
+  - publication_id: recent_release
+    topic_id: soar
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natively supports SOAR out of the box in the current release.
+    breadcrumb: ["Cortex XSIAM", "Release Notes"]
+    age_days: 7
+expected:
+  support_kind: native
+  confidence_min: 0.45
+  confidence_max: 0.95
+  min_citation_count: 1
+notes: "Two concurring claims, one ancient (730d), one fresh. Posterior should concentrate."

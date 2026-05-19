@@ -1,0 +1,24 @@
+case_id: pl_hard_capability_cross_talk
+language: pl
+requirement: "Czy Cortex XSIAM obsługuje EDR?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: ueba_only_pl
+    topic_id: ueba
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natywnie obsługuje UEBA od ręki.
+    breadcrumb: ["Cortex XSIAM"]
+    age_days: 30
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: capability_mismatch
+  confidence_min: 0.0
+  confidence_max: 0.35
+  min_citation_count: 0
+  require_dc_review: true
+notes: |
+  Wave E item 5: Polish variant of en_hard_capability_cross_talk. The
+  capability-mismatch gate fires identically — capabilities disjoint
+  (EDR vs UEBA) AND no shared content tokens once generic predicate
+  verbs ("obsługuje" = "supports") are stopwordized.

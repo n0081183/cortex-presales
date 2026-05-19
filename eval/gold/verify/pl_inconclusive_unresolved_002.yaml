@@ -1,0 +1,13 @@
+case_id: pl_inconclusive_unresolved_002
+language: pl
+requirement: "Czy XSIAM wspiera platformę Crypton?"
+product_scope: ["xsiam"]
+
+corpus: []
+
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: unresolved_terms
+  confidence_min: 0.0
+  confidence_max: 0.2
+  require_dc_review: true

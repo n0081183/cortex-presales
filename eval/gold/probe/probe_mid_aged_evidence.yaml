@@ -1,0 +1,17 @@
+case_id: probe_mid_aged_evidence
+language: en
+requirement: "Does Cortex XSIAM provide UEBA?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: xsiam_old_ueba
+    topic_id: ueba_historical
+    product_id: xsiam
+    text: "Cortex XSIAM natively supports UEBA out of the box."
+    breadcrumb: ["Cortex XSIAM", "UEBA"]
+    age_days: 730
+expected:
+  support_kind: native
+  confidence_min: 0.30
+  confidence_max: 0.75
+  min_citation_count: 1
+notes: "Same evidence as strong_native_ueba but 2 years old. Recency dial should reduce confidence."

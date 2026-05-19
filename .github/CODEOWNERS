@@ -1,0 +1,5 @@
+# Default ownership; refine before public release.
+*           @cortex-presales-maintainers
+/corpus/    @cortex-presales-maintainers @domain-consultants
+/docs/adr/  @cortex-presales-maintainers
+/eval/      @cortex-presales-maintainers @domain-consultants

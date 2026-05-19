@@ -1,0 +1,63 @@
+# Verdict taxonomy + structured matcher patterns. Patterns operate on
+# (lemma, POS, dep) tuples; negation is handled at the dependency arc level.
+
+version: 1
+
+support_kinds:
+  - id: native
+    label_en: "Native support"
+    label_pl: "Wsparcie natywne"
+    description: "Capability is built into the product without integration."
+    patterns:
+      - lang: en
+        match:
+          - {lemma: "support", pos: "VERB"}
+          - {lemma: ["natively", "out-of-the-box"], optional: true, window: 3}
+        require_subject_match: true
+        forbid_negation_scope: true
+      - lang: pl
+        match:
+          - {lemma: ["wspierać", "obsługiwać"], pos: "VERB"}
+          - {lemma: ["natywnie", "wbudowany"], optional: true, window: 4}
+        require_subject_match: true
+        forbid_negation_scope: true
+
+  - id: integration
+    label_en: "Requires integration"
+    label_pl: "Wymaga integracji"
+    patterns:
+      - lang: en
+        match:
+          - {lemma: "require", pos: "VERB"}
+          - {lemma: "integration", pos: "NOUN", window: 4}
+      - lang: pl
+        match:
+          - {lemma: "wymagać", pos: "VERB"}
+          - {lemma: "integracja", pos: "NOUN", window: 5}
+
+  - id: bundle
+    label_en: "Available in bundle / tier"
+    label_pl: "Dostępne w pakiecie / wariancie licencji"
+    patterns:
+      - lang: en
+        match:
+          - {lemma: ["include", "available", "ship"], pos: "VERB"}
+          - {lemma: ["bundle", "tier", "license", "subscription"], window: 6}
+
+  - id: partial
+    label_en: "Partial support"
+    label_pl: "Wsparcie częściowe"
+
+  - id: unsupported
+    label_en: "Not supported"
+    label_pl: "Nie wspierane"
+    patterns:
+      - lang: en
+        match:
+          - {lemma: "support", pos: "VERB"}
+          - {lemma: "not", dep: "neg", window: 3}
+
+  - id: inconclusive
+    label_en: "Insufficient evidence"
+    label_pl: "Niewystarczające dowody"
+    description: "No evidence above confidence threshold. Forces DC review."

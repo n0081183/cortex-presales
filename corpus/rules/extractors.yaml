@@ -1,0 +1,213 @@
+# Claim extractors for Stage 7 (evidence extraction).
+#
+# Each extractor defines a pattern that fires when a verb-lemma
+# co-occurs with one of the configured modifiers, target_lemmas, or
+# negation_markers inside a single sentence (window-bounded). When it
+# fires, an EvidenceClaim is emitted with the listed polarity and
+# support_hint. Sentence-boundary clamping happens in the runtime
+# (see cortex_pipeline.stages.extract_evidence), not in this file.
+#
+# Schema: see ExtractorSpec in cortex_pipeline.stages.extract_evidence.
+# Pydantic extra="forbid" — unknown keys fail validation at load time.
+#
+# Editing this file is the supported way to add or refine a claim
+# extractor. Open a PR with the YAML diff. No Python changes required.
+
+version: 1
+
+extractors:
+  # ─── English ────────────────────────────────────────────────────
+
+  - id: native_support_en
+    language: en
+    polarity: positive
+    support_hint: native
+    window: 6
+    verb_lemmas:
+      - support
+      - supports
+      - supported
+      - provide
+      - provides
+      - provided
+      - include
+      - includes
+      - included
+      - feature
+      - features
+      - have
+      - has
+      - had
+      - offer
+      - offers
+      - enable
+      - enables
+    modifiers:
+      - natively
+      - native
+      - built-in
+      - built in
+      - out of the box
+      - out-of-the-box
+    target_lemmas: []
+    negation_markers: []
+
+  - id: integration_required_en
+    language: en
+    polarity: positive
+    support_hint: integration
+    window: 8
+    verb_lemmas:
+      - require
+      - requires
+      - need
+      - needs
+      - via
+      - through
+    modifiers: []
+    target_lemmas:
+      - integration
+      - integrate
+      - integrated
+    negation_markers: []
+
+  - id: bundle_available_en
+    language: en
+    polarity: positive
+    support_hint: bundle
+    window: 8
+    verb_lemmas:
+      - include
+      - includes
+      - ship
+      - ships
+      - shipped
+      - bundle
+      - bundled
+      - available
+      - comes
+    modifiers: []
+    target_lemmas:
+      - bundle
+      - tier
+      - license
+      - subscription
+      - edition
+      - pro
+      - standard
+    negation_markers: []
+
+  - id: partial_support_en
+    language: en
+    polarity: positive
+    support_hint: partial
+    window: 5
+    verb_lemmas:
+      - support
+      - supports
+      - provide
+      - provides
+    modifiers:
+      - partial
+      - partially
+      - limited
+      - limited to
+      - restricted
+      - certain
+    target_lemmas: []
+    negation_markers: []
+
+  - id: explicit_negation_en
+    language: en
+    polarity: negative
+    support_hint: unsupported
+    window: 6
+    # Support-specific verbs only. 'have'/'has' were too generic and
+    # used to fire on prose like "we do not have a deployment yet"
+    # — see Wave A #2 / sentence-boundary fix.
+    verb_lemmas:
+      - support
+      - supports
+      - supported
+      - provide
+      - provides
+      - include
+      - includes
+      - run
+      - runs
+      - deploy
+      - deployed
+      - ship
+      - ships
+      - enable
+      - enables
+    modifiers: []
+    target_lemmas: []
+    negation_markers:
+      - "not"
+      - "no"
+      - never
+      - without
+      - cannot
+      - "doesn't"
+      - does not
+      - "isn't"
+      - "aren't"
+      - "won't"
+      - "wasn't"
+      - "weren't"
+
+  # ─── Polish ─────────────────────────────────────────────────────
+
+  - id: native_support_pl
+    language: pl
+    polarity: positive
+    support_hint: native
+    window: 6
+    verb_lemmas:
+      - wspiera
+      - obsługuje
+      - zapewnia
+      - umożliwia
+      - ma
+      - posiada
+      - oferuje
+    modifiers:
+      - natywnie
+      - wbudowane
+      - wbudowany
+      - od ręki
+    target_lemmas: []
+    negation_markers: []
+
+  - id: integration_required_pl
+    language: pl
+    polarity: positive
+    support_hint: integration
+    window: 8
+    verb_lemmas:
+      - wymaga
+      - potrzebuje
+      - wykorzystuje
+    modifiers: []
+    target_lemmas:
+      - integracja
+      - integracji
+      - integrację
+    negation_markers: []
+
+  - id: explicit_negation_pl
+    language: pl
+    polarity: negative
+    support_hint: unsupported
+    window: 6
+    verb_lemmas:
+      - wspiera
+      - obsługuje
+      - zapewnia
+      - umożliwia
+    modifiers: []
+    target_lemmas: []
+    negation_markers:
+      - nie
+      - bez

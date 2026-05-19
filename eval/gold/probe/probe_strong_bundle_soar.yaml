@@ -1,0 +1,17 @@
+case_id: probe_strong_bundle_soar
+language: en
+requirement: "Are SOAR playbooks included in the XSIAM standard subscription?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: xsiam_bundle
+    topic_id: soar_inclusion
+    product_id: xsiam
+    text: "Cortex XSIAM includes SOAR playbooks in the standard subscription bundle."
+    breadcrumb: ["Cortex XSIAM", "Bundle"]
+    age_days: 30
+expected:
+  support_kind: bundle
+  confidence_min: 0.55
+  confidence_max: 0.90
+  min_citation_count: 1
+notes: "Explicit bundle language."

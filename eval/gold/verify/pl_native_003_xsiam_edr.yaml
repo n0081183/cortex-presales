@@ -1,0 +1,20 @@
+case_id: pl_native_003_xsiam_edr
+language: pl
+requirement: "Czy Cortex XSIAM natywnie obsługuje EDR?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_edr_pl
+    topic_id: edr
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natywnie obsługuje EDR od ręki.
+      Wykrywanie i reagowanie na endpointach jest wbudowane w platformę.
+    breadcrumb: ["Cortex XSIAM", "EDR"]
+    age_days: 40
+
+expected:
+  support_kind: native
+  confidence_min: 0.45
+  confidence_max: 1.00
+  min_citation_count: 1

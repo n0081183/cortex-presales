@@ -1,0 +1,16 @@
+product_id: xsoar
+title: "Cortex XSOAR — security orchestration, automation, and response"
+source_url: "https://docs.paloaltonetworks.com/cortex/cortex-xsoar"
+content: |
+  Cortex XSOAR is a dedicated SOAR platform providing playbook-driven
+  incident response and case management.
+
+  Core capabilities:
+    * Playbook engine with a visual editor — orchestrate response
+      across hundreds of security and IT tools.
+    * Case management with SLA tracking, war-room collaboration, and
+      evidence boards.
+    * Threat-intelligence management module — ingest, deduplicate,
+      and operationalise IoCs from multiple feeds.
+    * Marketplace of community and Palo Alto Networks-built content
+      packs.

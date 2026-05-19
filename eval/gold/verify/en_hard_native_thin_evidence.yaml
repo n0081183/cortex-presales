@@ -1,0 +1,21 @@
+case_id: en_hard_native_thin_evidence
+language: en
+requirement: "Does Cortex XSIAM support UEBA?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: thin_doc
+    topic_id: brief
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natively supports UEBA.
+    breadcrumb: ["Cortex XSIAM"]
+    age_days: 30
+expected:
+  support_kind: native
+  confidence_min: 0.40
+  confidence_max: 0.80
+  min_citation_count: 1
+notes: |
+  Single-chunk minimal-modifier case. native_support_en fires once;
+  posterior concentrates from one observation rather than two. This
+  is the lower-rerank tail of native cases.

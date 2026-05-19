@@ -1,0 +1,18 @@
+case_id: pl_hard_unsupported_thin
+language: pl
+requirement: "Czy Cortex XSIAM wspiera systemy mainframe?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: support_matrix_pl
+    topic_id: unsupported
+    product_id: xsiam
+    text: |
+      Cortex XSIAM nie wspiera systemów mainframe.
+    breadcrumb: ["Cortex XSIAM"]
+    age_days: 30
+expected:
+  support_kind: unsupported
+  confidence_min: 0.55
+  confidence_max: 0.95
+  min_citation_count: 1
+  require_dc_review: true

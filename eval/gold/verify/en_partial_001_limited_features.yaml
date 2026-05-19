@@ -1,0 +1,21 @@
+case_id: en_partial_001_limited_features
+language: en
+requirement: "Does Cortex XSIAM provide complete UEBA coverage?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_ueba_scope
+    topic_id: scope_notes
+    product_id: xsiam
+    text: |
+      Cortex XSIAM provides limited UEBA coverage for certain user
+      behaviour scenarios. The platform supports partial entity
+      analytics in the current release.
+    breadcrumb: ["Cortex XSIAM", "UEBA", "Scope"]
+    age_days: 30
+
+expected:
+  support_kind: partial
+  confidence_min: 0.40
+  confidence_max: 1.00
+  min_citation_count: 1

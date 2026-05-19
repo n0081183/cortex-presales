@@ -1,0 +1,26 @@
+[project]
+name = "cortex-web"
+version = "1.0.0"
+description = "FastAPI web server for the Cortex Presales UI."
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.6",
+    "cortex-ir",
+    "cortex-pipeline",
+    "cortex-corpus",
+    "cortex-audit",
+    "cortex-intake",
+    "cortex-generate",
+    "cortex-sync",
+    "cortex-indexstore",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cortex_web"]

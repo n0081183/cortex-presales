@@ -1,0 +1,27 @@
+case_id: en_inconclusive_unresolved_001
+language: en
+requirement: "Does Cortex XSIAM integrate with the Quantum service?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_integrations
+    topic_id: third_party
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natively supports UEBA out of the box.
+    breadcrumb: ["Cortex XSIAM", "Integrations"]
+    age_days: 30
+
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: unresolved_terms
+  confidence_min: 0.0
+  confidence_max: 0.2
+  min_citation_count: 0
+  require_dc_review: true
+
+notes: |
+  "Quantum" matches the unresolved regex ([A-Z][a-z]{4,}) and isn't in
+  any alias cluster. Gate 1 fires before retrieval — even though a
+  perfectly-good UEBA chunk is present, the system refuses to answer
+  because it can't ground "Quantum service" in known terminology.

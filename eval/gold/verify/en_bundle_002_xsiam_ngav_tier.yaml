@@ -1,0 +1,20 @@
+case_id: en_bundle_002_xsiam_ngav_tier
+language: en
+requirement: "Is NGAV included in the XSIAM pro subscription tier?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_tiers
+    topic_id: pro_tier
+    product_id: xsiam
+    text: |
+      The Cortex XSIAM pro tier includes NGAV in the subscription bundle.
+      Next-generation antivirus comes available with the pro license.
+    breadcrumb: ["Cortex XSIAM", "Pro Tier"]
+    age_days: 60
+
+expected:
+  support_kind: bundle
+  confidence_min: 0.45
+  confidence_max: 1.00
+  min_citation_count: 1

@@ -1,0 +1,18 @@
+case_id: probe_low_off_topic
+language: en
+requirement: "Does Cortex XSIAM provide DLP?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: xsiam_ueba_off
+    topic_id: ueba
+    product_id: xsiam
+    text: "Cortex XSIAM natively supports UEBA out of the box."
+    breadcrumb: ["Cortex XSIAM", "UEBA"]
+    age_days: 30
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: low_confidence
+  confidence_min: 0.0
+  confidence_max: 0.50
+  min_citation_count: 0
+notes: "Corpus answers a DIFFERENT capability (UEBA) than the requirement (DLP). Model should NOT confidently answer."

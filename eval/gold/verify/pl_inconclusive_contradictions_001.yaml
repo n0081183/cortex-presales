@@ -1,0 +1,29 @@
+case_id: pl_inconclusive_contradictions_001
+language: pl
+requirement: "Czy Cortex XSIAM wspiera UEBA?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_marketing_pl
+    topic_id: overview
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natywnie obsługuje UEBA od ręki.
+    breadcrumb: ["Cortex XSIAM", "Marketing"]
+    age_days: 30
+
+  - publication_id: xsiam_release_notes_pl
+    topic_id: known_issues
+    product_id: xsiam
+    text: |
+      Cortex XSIAM nie wspiera UEBA w obecnej wersji.
+    breadcrumb: ["Cortex XSIAM", "Notatki wydania"]
+    age_days: 30
+
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: contradictions
+  confidence_min: 0.0
+  confidence_max: 0.6
+  min_citation_count: 1
+  require_dc_review: true

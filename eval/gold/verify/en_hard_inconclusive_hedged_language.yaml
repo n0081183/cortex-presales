@@ -1,0 +1,24 @@
+case_id: en_hard_inconclusive_hedged_language
+language: en
+requirement: "Does Cortex XSIAM provide quantum-resistant encryption?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: hedged_doc
+    topic_id: encryption
+    product_id: xsiam
+    text: |
+      Encryption capabilities continue to evolve in the platform.
+    breadcrumb: ["Cortex XSIAM"]
+    age_days: 30
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: no_evidence
+  confidence_min: 0.0
+  confidence_max: 0.20
+  min_citation_count: 0
+  require_dc_review: true
+notes: |
+  "Quantum" is unresolved AND the chunk has no extractor-firing verbs;
+  gate 1 (unresolved_terms) fires first, but if we ever changed that
+  ordering, gate 2 (no_evidence) would catch it. Realistic
+  inconclusive case.

@@ -1,0 +1,23 @@
+case_id: probe_mid_polarity_mixed
+language: en
+requirement: "Does Cortex XSIAM provide SOAR playbook automation?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: xsiam_pos
+    topic_id: soar_pos
+    product_id: xsiam
+    text: "Cortex XSIAM includes SOAR playbook automation in the standard tier."
+    breadcrumb: ["Cortex XSIAM"]
+    age_days: 30
+  - publication_id: xsiam_qual
+    topic_id: soar_caveat
+    product_id: xsiam
+    text: "Cortex XSIAM has limited SOAR playbook automation in some deployment modes."
+    breadcrumb: ["Cortex XSIAM"]
+    age_days: 30
+expected:
+  support_kind: partial
+  confidence_min: 0.30
+  confidence_max: 0.75
+  min_citation_count: 1
+notes: "Mixed polarity — one positive, one qualified. Should yield mid confidence."

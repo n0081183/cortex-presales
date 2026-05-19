@@ -1,0 +1,17 @@
+product_id: xdr
+title: "Cortex XDR — endpoint detection and response"
+source_url: "https://docs.paloaltonetworks.com/cortex/cortex-xdr/edr"
+content: |
+  Cortex XDR provides endpoint detection and response (EDR) with
+  prevention, detection, investigation, and response across endpoints,
+  networks, cloud, and identity sources.
+
+  Endpoint prevention features (NGAV):
+    * Behavioral threat protection blocking ransomware and exploits.
+    * Local analysis with machine-learning-based malware classification.
+    * Device control for USB and removable media.
+    * Host firewall and disk encryption visibility.
+
+  XDR does not provide native SOAR capabilities; SOAR is delivered by
+  Cortex XSIAM or by Cortex XSOAR. XDR does provide investigation and
+  response workflows scoped to endpoint and network telemetry.

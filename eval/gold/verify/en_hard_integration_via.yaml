@@ -1,0 +1,23 @@
+case_id: en_hard_integration_via
+language: en
+requirement: "Can Cortex XSIAM connect to external data sources via XSOAR integration?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: connector_doc
+    topic_id: connectors
+    product_id: xsiam
+    text: |
+      Cortex XSIAM uses Cortex XSOAR integration to reach external systems.
+      Customers configure the integration through the connector console.
+    breadcrumb: ["Cortex XSIAM", "Connectors"]
+    age_days: 30
+expected:
+  support_kind: integration
+  confidence_min: 0.40
+  confidence_max: 0.95
+  min_citation_count: 1
+notes: |
+  Mentions integration twice but without the explicit verb 'requires'
+  in the first sentence. Integration_required_en still fires via the
+  bridge of 'integration' (target_lemma) appearing in window of
+  'uses' / 'configure'. Mid-confidence integration verdict.

@@ -1,0 +1,20 @@
+case_id: pl_native_002_xsiam_soar
+language: pl
+requirement: "Czy Cortex XSIAM wbudowanie wspiera playbooki SOAR?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_soar_pl
+    topic_id: features_soar
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natywnie wspiera playbooki SOAR.
+      Funkcjonalność wbudowanego playbooka jest dostępna od ręki.
+    breadcrumb: ["Cortex XSIAM", "Funkcje", "SOAR"]
+    age_days: 20
+
+expected:
+  support_kind: native
+  confidence_min: 0.45
+  confidence_max: 1.00
+  min_citation_count: 1

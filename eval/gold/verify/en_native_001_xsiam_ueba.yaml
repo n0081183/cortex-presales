@@ -1,0 +1,34 @@
+case_id: en_native_001_xsiam_ueba
+language: en
+requirement: "Does Cortex XSIAM provide UEBA natively?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_ueba_overview
+    topic_id: features_ueba
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natively supports UEBA out of the box.
+      User and entity behaviour analytics is built into the platform.
+    breadcrumb: ["Cortex XSIAM", "Features", "UEBA"]
+    age_days: 30
+
+  - publication_id: xsiam_platform_capabilities
+    topic_id: capabilities
+    product_id: xsiam
+    text: |
+      The XSIAM platform includes UEBA as a built-in capability.
+      No additional integration is required.
+    breadcrumb: ["Cortex XSIAM", "Platform"]
+    age_days: 60
+
+expected:
+  support_kind: native
+  confidence_min: 0.45
+  confidence_max: 1.00
+  min_citation_count: 1
+  required_citation_publications: ["xsiam_ueba_overview"]
+
+notes: |
+  Canonical positive case. Native support is asserted in both chunks
+  with the "natively" modifier and explicit verb.

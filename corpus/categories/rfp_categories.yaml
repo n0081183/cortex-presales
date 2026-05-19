@@ -1,0 +1,78 @@
+# RFP requirement categories.
+# Each category groups capabilities by RFP section and supplies
+# templates for drafting atomic, testable requirement text.
+#
+# Templates have one slot: {capability}. The generator substitutes
+# the locale-appropriate capability label. Each rendered requirement
+# is then round-tripped through VERIFY to confirm grounding.
+
+version: 1
+
+categories:
+  - id: siem_capabilities
+    label_en: "SIEM capabilities"
+    label_pl: "Funkcje SIEM"
+    capabilities: [xdr_pro, ueba]
+    templates_en:
+      - "The system shall provide {capability} natively."
+      - "The platform shall include {capability} as a core feature."
+      - "{capability} shall be available without requiring third-party add-ons."
+    templates_pl:
+      - "System musi natywnie zapewniać {capability}."
+      - "Platforma musi obejmować {capability} jako funkcję rdzeniową."
+      - "{capability} musi być dostępna bez konieczności doposażenia w produkty firm trzecich."
+
+  - id: soar_automation
+    label_en: "SOAR automation"
+    label_pl: "Automatyzacja SOAR"
+    capabilities: [soar_module]
+    templates_en:
+      - "The platform shall include {capability} in the standard bundle."
+      - "The solution shall provide {capability} for incident response automation."
+    templates_pl:
+      - "Platforma musi zawierać {capability} w pakiecie standardowym."
+      - "Rozwiązanie musi zapewniać {capability} do automatyzacji odpowiedzi na incydenty."
+
+  - id: endpoint_protection
+    label_en: "Endpoint protection"
+    label_pl: "Ochrona stacji końcowych"
+    capabilities: [xdr_prevent, xdr_pro]
+    templates_en:
+      - "The endpoint agent shall provide {capability}."
+      - "Endpoint security shall include {capability} without separate licensing."
+    templates_pl:
+      - "Agent stacji końcowej musi zapewniać {capability}."
+      - "Ochrona stacji końcowych musi zawierać {capability} bez konieczności osobnej licencji."
+
+  - id: cloud_security
+    label_en: "Cloud security"
+    label_pl: "Bezpieczeństwo chmury"
+    capabilities: [posture_management, runtime_security]
+    templates_en:
+      - "The solution shall support {capability} for the three major hyperscalers."
+      - "The platform shall provide {capability} via a unified console."
+    templates_pl:
+      - "Rozwiązanie musi wspierać {capability} u trzech głównych dostawców chmury."
+      - "Platforma musi udostępniać {capability} z jednej konsoli."
+
+  - id: analytics_ueba
+    label_en: "Analytics and UEBA"
+    label_pl: "Analityka i UEBA"
+    capabilities: [ueba, xdr_pro]
+    templates_en:
+      - "The system shall apply {capability} to detect anomalous user behavior."
+      - "The platform shall use {capability} for behavioral risk scoring."
+    templates_pl:
+      - "System musi stosować {capability} do wykrywania nietypowych zachowań użytkowników."
+      - "Platforma musi wykorzystywać {capability} do oceny ryzyka behawioralnego."
+
+  - id: data_retention
+    label_en: "Data retention and reporting"
+    label_pl: "Retencja danych i raportowanie"
+    capabilities: [xdr_pro]
+    templates_en:
+      - "The solution shall retain telemetry compatible with {capability} for at least 90 days."
+      - "Reporting capabilities shall expose data captured by {capability}."
+    templates_pl:
+      - "Rozwiązanie musi przechowywać dane telemetryczne kompatybilne z {capability} przez co najmniej 90 dni."
+      - "Funkcje raportowania muszą udostępniać dane zbierane przez {capability}."

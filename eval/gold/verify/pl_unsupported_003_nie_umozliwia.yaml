@@ -1,0 +1,21 @@
+case_id: pl_unsupported_003_nie_umozliwia
+language: pl
+requirement: "Czy Cortex XSIAM umożliwia wdrożenie offline?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_offline_pl
+    topic_id: offline
+    product_id: xsiam
+    text: |
+      Cortex XSIAM nie umożliwia wdrożenia offline.
+      Platforma nie wspiera trybu w pełni odłączonego od sieci.
+    breadcrumb: ["Cortex XSIAM", "Offline"]
+    age_days: 50
+
+expected:
+  support_kind: unsupported
+  confidence_min: 0.55
+  confidence_max: 1.00
+  min_citation_count: 1
+  require_dc_review: true

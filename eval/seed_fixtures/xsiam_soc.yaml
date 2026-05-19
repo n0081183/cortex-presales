@@ -1,0 +1,17 @@
+product_id: xsiam
+title: "Cortex XSIAM — SOC automation and SOAR"
+source_url: "https://docs.paloaltonetworks.com/cortex/cortex-xsiam/soc"
+content: |
+  Cortex XSIAM unifies SIEM, SOAR, EDR, UEBA, and threat-intelligence
+  into a single AI-driven platform for the Security Operations Center.
+
+  SOAR capabilities are native:
+    * Playbook orchestration with hundreds of pre-built integrations.
+    * Case management, evidence collection, and chain-of-custody.
+    * Automated response actions — isolate host, disable account,
+      block IP — triggered by the incident severity score.
+    * Time-to-respond reduction is the primary product KPI.
+
+  XSIAM ingests endpoint telemetry, network logs, cloud logs, and
+  identity events into a single normalised data lake. Queries are
+  XQL-based.

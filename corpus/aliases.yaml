@@ -1,0 +1,75 @@
+# PL ↔ EN ↔ Cortex canonical aliases.
+# Every cluster has a `type` (capability | predicate). Capability
+# clusters are the domain concepts the system can be ASKED about
+# (ueba, edr, broker_vm, …). Predicate clusters are the HOW of support
+# delivery (native_support, integration_required, bundle); they are
+# matched on but never returned as a claim's canonical_capability.
+# Every entry must have at least one test in corpus/tests/aliases/.
+
+version: 1
+
+clusters:
+  - canonical: xdr_endpoint_agent
+    type: capability
+    en: ["XDR agent", "endpoint agent", "Cortex XDR agent", "Traps agent"]
+    pl: ["agent XDR", "agent endpointowy", "agent stanowiska"]
+
+  - canonical: ueba
+    type: capability
+    en: ["UEBA", "user and entity behaviour analytics", "behavioural analytics"]
+    pl: ["UEBA", "analityka behawioralna", "analityka behawioralna użytkowników i jednostek", "analiza zachowań"]
+
+  - canonical: soar_playbook
+    type: capability
+    en: ["SOAR", "playbook", "SOAR playbook", "automation playbook"]
+    pl: ["SOAR", "playbook", "scenariusz automatyzacji", "scenariusz SOAR"]
+
+  - canonical: ngav
+    type: capability
+    en: ["NGAV", "next-generation antivirus"]
+    pl: ["NGAV", "antywirus nowej generacji"]
+
+  - canonical: edr
+    type: capability
+    en: ["EDR", "endpoint detection and response"]
+    pl: ["EDR", "wykrywanie i reagowanie na endpointach"]
+
+  # Wave H item 1: capability aliases for ontology IDs that were
+  # previously unrepresented. Without these, extract fails to tag the
+  # capability mention and the requirement-text product alias inside
+  # the label (e.g. "XDR" inside "XDR Pro") gets read as a free
+  # product reference, firing spurious scope_mismatch downstream.
+  - canonical: xdr_pro
+    type: capability
+    en: ["XDR Pro", "XDR Pro analytics", "XDR Pro tier"]
+    pl: ["XDR Pro", "analityka XDR Pro"]
+
+  - canonical: xdr_prevent
+    type: capability
+    en: ["XDR Prevent", "XDR Prevent tier"]
+    pl: ["XDR Prevent"]
+
+  - canonical: soar_module
+    type: capability
+    en: ["SOAR module", "SOAR playbooks module"]
+    pl: ["moduł SOAR", "Moduł SOAR"]
+
+  - canonical: broker_vm
+    type: capability
+    en: ["Broker VM", "intermediary component", "data broker", "Cortex Data Broker"]
+    pl: ["Broker VM", "komponent pośredniczący", "broker danych"]
+
+  - canonical: bundle
+    type: predicate
+    en: ["bundle", "license tier", "license bundle", "subscription tier"]
+    pl: ["pakiet", "subskrypcja", "licencja", "wariant licencji"]
+
+  - canonical: native_support
+    type: predicate
+    en: ["native support", "built in", "natively supported", "out of the box"]
+    pl: ["wsparcie natywne", "wbudowane", "natywnie wspierany", "od ręki"]
+
+  - canonical: integration_required
+    type: predicate
+    en: ["via integration with", "requires integration", "through integration"]
+    pl: ["wymaga integracji z", "poprzez integrację", "przez integrację"]

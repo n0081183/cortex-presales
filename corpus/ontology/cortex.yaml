@@ -1,0 +1,111 @@
+# Cortex product ontology.
+# Source of truth for product identity, bundles, capabilities, version
+# dimensions, tier mapping.
+
+version: 1
+
+products:
+  - id: xsiam
+    label_en: "Cortex XSIAM"
+    label_pl: "Cortex XSIAM"
+    aliases: ["XSIAM"]
+    docs_dir: xsiam
+    parent: null
+    includes_capabilities:
+      - xdr_prevent
+      - xdr_pro
+      - soar_module
+    version_dimensions:
+      - product
+      - content
+      - agent
+
+  - id: xdr
+    label_en: "Cortex XDR"
+    label_pl: "Cortex XDR"
+    aliases: ["XDR"]
+    docs_dir: xdr
+    parent: null
+    tiers:
+      - id: xdr_prevent
+        label_en: "XDR Prevent"
+        label_pl: "XDR Prevent"
+      - id: xdr_pro
+        label_en: "XDR Pro"
+        label_pl: "XDR Pro"
+    version_dimensions: [product, agent, content]
+
+  - id: xsoar
+    label_en: "Cortex XSOAR"
+    label_pl: "Cortex XSOAR"
+    aliases: ["XSOAR"]
+    docs_dir: xsoar
+    parent: null
+    version_dimensions: [product, content]
+
+  - id: xpanse
+    label_en: "Cortex XPANSE"
+    label_pl: "Cortex XPANSE"
+    aliases: ["XPANSE", "Expanse"]
+    docs_dir: xpanse
+    parent: null
+
+  - id: cortex_cloud
+    label_en: "Cortex Cloud"
+    label_pl: "Cortex Cloud"
+    aliases: ["Cortex CLOUD"]
+    docs_dir: cortex_cloud
+    parent: null
+    submodules:
+      - posture_management
+      - runtime_security
+
+  - id: agentix
+    label_en: "Cortex AgentiX"
+    label_pl: "Cortex AgentiX"
+    aliases: ["AgentiX"]
+    docs_dir: agentix
+
+bundles:
+  - id: xsiam_standard
+    label_en: "XSIAM Standard"
+    label_pl: "XSIAM Standard"
+    includes_products: [xsiam]
+    includes_capabilities: [xdr_pro, soar_module]
+
+capabilities:
+  - id: xdr_prevent
+    label_en: "XDR Prevent (NGAV + EDR)"
+    label_pl: "XDR Prevent (NGAV + EDR)"
+  - id: xdr_pro
+    label_en: "XDR Pro (analytics, UEBA, identity)"
+    label_pl: "XDR Pro (analityka, UEBA, tożsamość)"
+  - id: soar_module
+    label_en: "SOAR module"
+    label_pl: "Moduł SOAR"
+  - id: posture_management
+    label_en: "Cloud posture management"
+    label_pl: "Zarządzanie postawą bezpieczeństwa w chmurze"
+  - id: runtime_security
+    label_en: "Cloud runtime security"
+    label_pl: "Bezpieczeństwo runtime w chmurze"
+  - id: ueba
+    label_en: "UEBA"
+    label_pl: "UEBA"
+
+version_dimensions:
+  product:
+    label_en: "Product version"
+    label_pl: "Wersja produktu"
+    examples: ["XSIAM Sept 2024 release", "XDR 3.x"]
+  agent:
+    label_en: "Agent version"
+    label_pl: "Wersja agenta"
+    examples: ["7.9.0", "8.4.1"]
+  content:
+    label_en: "Content pack version"
+    label_pl: "Wersja paczki contentu"
+  platform_os:
+    label_en: "Platform OS version"
+    label_pl: "Wersja systemu operacyjnego"
+    examples: ["Windows 10 22H2", "macOS 14 Sonoma", "Ubuntu 22.04"]

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cortex-doctor"
+version = "1.0.0"
+description = "Startup, bootstrap and diagnostics for the Cortex Presales stack."
+requires-python = ">=3.11"
+# Intentionally NO runtime dependencies. The doctor must work BEFORE
+# pip install has succeeded — that's its whole job. Everything it
+# uses comes from the stdlib.
+dependencies = []
+
+[project.scripts]
+cortex-doctor = "cortex_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cortex_doctor = ["py.typed"]

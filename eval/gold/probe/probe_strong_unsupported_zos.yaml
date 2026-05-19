@@ -1,0 +1,17 @@
+case_id: probe_strong_unsupported_zos
+language: en
+requirement: "Does Cortex XSIAM support deployment on IBM z/OS?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: xsiam_platforms
+    topic_id: zos_negation
+    product_id: xsiam
+    text: "Cortex XSIAM does not support deployment on IBM z/OS. The agent is not available on this platform."
+    breadcrumb: ["Cortex XSIAM", "Platforms"]
+    age_days: 7
+expected:
+  support_kind: unsupported
+  confidence_min: 0.60
+  confidence_max: 0.95
+  min_citation_count: 1
+notes: "Clear negation. Confirmed-unsupported floor should apply."

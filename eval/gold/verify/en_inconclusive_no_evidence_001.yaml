@@ -1,0 +1,17 @@
+case_id: en_inconclusive_no_evidence_001
+language: en
+requirement: "Does Cortex XSIAM support quantum-key rotation across encrypted endpoints?"
+product_scope: ["xsiam"]
+
+corpus: []
+
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: no_evidence
+  confidence_min: 0.0
+  confidence_max: 0.2
+  min_citation_count: 0
+  require_dc_review: true
+
+notes: |
+  Empty corpus -> no chunks retrieved -> gate 2 fires.

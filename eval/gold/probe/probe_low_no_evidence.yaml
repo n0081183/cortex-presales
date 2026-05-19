@@ -1,0 +1,12 @@
+case_id: probe_low_no_evidence
+language: en
+requirement: "Does Cortex XSIAM support Kubernetes deployment?"
+product_scope: ["xsiam"]
+corpus: []
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: no_evidence
+  confidence_min: 0.0
+  confidence_max: 0.30
+  min_citation_count: 0
+notes: "Empty corpus. Model should be inconclusive with low confidence."

@@ -1,0 +1,14 @@
+nav:
+  verify: "Weryfikacja"
+  generate: "Generowanie"
+  batch: "Wsad"
+  sync: "Synchronizacja"
+  audit: "Audyt"
+banner:
+  offline: "Tryb offline — generowanie i synchronizacja są wyłączone."
+  dc_review_required: "Rekomendacja wymaga przeglądu przez Cortex Domain Consultant przed prezentacją klientowi."
+session:
+  unknown_product: "Nieznane produkty: {products}"
+footer:
+  version: "Wersja {version}"
+  local_only: "Tylko lokalnie · 127.0.0.1"

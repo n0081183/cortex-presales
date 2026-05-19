@@ -1,0 +1,21 @@
+case_id: pl_integration_002_broker_vm
+language: pl
+requirement: "Czy Cortex XSIAM wymaga komponentu pośredniczącego do zbierania danych on-premise?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_onprem_pl
+    topic_id: data_ingestion
+    product_id: xsiam
+    text: |
+      Dla źródeł on-premise Cortex XSIAM wymaga integracji
+      z komponentem pośredniczącym Broker VM. Klienci potrzebują
+      integracji brokera danych przez konsolę.
+    breadcrumb: ["Cortex XSIAM", "Pobieranie danych"]
+    age_days: 75
+
+expected:
+  support_kind: integration
+  confidence_min: 0.40
+  confidence_max: 1.00
+  min_citation_count: 1

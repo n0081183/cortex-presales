@@ -1,0 +1,25 @@
+services:
+  cortex:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+    image: cortex-presales:latest
+    container_name: cortex-presales
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      # Required: authentication tokens. Boot fails if absent.
+      CORTEX_WEB_TOKEN:   "${CORTEX_WEB_TOKEN:?token required}"
+      CORTEX_WEB_ADMINS:  "${CORTEX_WEB_ADMINS:-[]}"
+      # Observability + offline-first defaults.
+      CORTEX_NETWORK__ALLOW_ONLINE:       "false"
+      CORTEX_OBSERVABILITY__LOG_FORMAT:   "json"
+    volumes:
+      - cortex-data:/home/cortex/sync_workspace
+      - ../../config:/app/config:ro
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+volumes:
+  cortex-data:

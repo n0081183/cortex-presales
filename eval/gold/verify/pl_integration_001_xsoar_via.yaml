@@ -1,0 +1,21 @@
+case_id: pl_integration_001_xsoar_via
+language: pl
+requirement: "Czy Cortex XSIAM wymaga integracji z Cortex XSOAR aby uruchomić zaawansowane playbooki?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_xsoar_pl
+    topic_id: integration_xsoar
+    product_id: xsiam
+    text: |
+      Cortex XSIAM wymaga integracji z Cortex XSOAR aby uzyskać
+      zaawansowane playbooki. Komponent XSOAR potrzebuje integracji
+      przez konsolę konfiguracyjną.
+    breadcrumb: ["Cortex XSIAM", "Integracje", "XSOAR"]
+    age_days: 60
+
+expected:
+  support_kind: integration
+  confidence_min: 0.40
+  confidence_max: 1.00
+  min_citation_count: 1

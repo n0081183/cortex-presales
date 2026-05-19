@@ -1,0 +1,24 @@
+case_id: pl_inconclusive_no_evidence_002
+language: pl
+requirement: "Czy Cortex XSIAM wspiera UEBA?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xdr_features_pl
+    topic_id: agent
+    product_id: xdr
+    text: |
+      Cortex XDR posiada agenta endpointowego.
+    breadcrumb: ["Cortex XDR"]
+    age_days: 30
+
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: no_evidence
+  confidence_min: 0.0
+  confidence_max: 0.2
+  require_dc_review: true
+
+notes: |
+  Corpus has only XDR chunks, product_scope is XSIAM. Retrieval will
+  filter to xsiam-only -> no chunks survive -> no claims -> gate 2.

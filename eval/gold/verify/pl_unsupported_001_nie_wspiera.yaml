@@ -1,0 +1,21 @@
+case_id: pl_unsupported_001_nie_wspiera
+language: pl
+requirement: "Czy Cortex XSIAM wspiera wdrożenie na środowiskach mainframe?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_unsupported_pl
+    topic_id: unsupported
+    product_id: xsiam
+    text: |
+      Cortex XSIAM nie wspiera wdrożenia na środowiskach mainframe.
+      Agent endpointowy nie obsługuje tych platform.
+    breadcrumb: ["Cortex XSIAM", "Niewspierane"]
+    age_days: 45
+
+expected:
+  support_kind: unsupported
+  confidence_min: 0.55
+  confidence_max: 1.00
+  min_citation_count: 1
+  require_dc_review: true

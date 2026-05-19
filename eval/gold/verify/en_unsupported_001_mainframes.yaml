@@ -1,0 +1,29 @@
+case_id: en_unsupported_001_mainframes
+language: en
+requirement: "Does the XSIAM endpoint agent support deployment on legacy mainframes?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_platform_support_matrix
+    topic_id: supported_os
+    product_id: xsiam
+    text: |
+      Cortex XSIAM does not support deployment on legacy mainframes.
+      The endpoint agent does not run on these platforms.
+    breadcrumb: ["Cortex XSIAM", "Support Matrix"]
+    age_days: 45
+
+expected:
+  support_kind: unsupported
+  confidence_min: 0.55
+  confidence_max: 1.00
+  min_citation_count: 1
+  require_dc_review: true
+
+notes: |
+  Negative case. Explicit textual negation with "does not support" and
+  "does not run". The Wave A confirmed-unsupported floor (0.65) is what
+  enables this to clear the production threshold of 0.55.
+  No brand-name acronyms (IBM, z/OS) — they'd trigger
+  inconclusive(unresolved_terms) before extraction runs.
+

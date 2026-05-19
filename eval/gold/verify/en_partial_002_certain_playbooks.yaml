@@ -1,0 +1,21 @@
+case_id: en_partial_002_certain_playbooks
+language: en
+requirement: "Does XSIAM support all SOAR playbook patterns?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_playbook_compatibility
+    topic_id: compatibility
+    product_id: xsiam
+    text: |
+      Cortex XSIAM supports certain SOAR playbook patterns out of the box.
+      The platform provides partial compatibility with the broader playbook
+      library; some patterns require restricted execution modes.
+    breadcrumb: ["Cortex XSIAM", "SOAR", "Compatibility"]
+    age_days: 45
+
+expected:
+  support_kind: partial
+  confidence_min: 0.40
+  confidence_max: 1.00
+  min_citation_count: 1

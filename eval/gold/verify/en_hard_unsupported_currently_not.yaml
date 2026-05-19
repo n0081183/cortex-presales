@@ -1,0 +1,19 @@
+case_id: en_hard_unsupported_currently_not
+language: en
+requirement: "Does Cortex XSIAM support deployment on legacy mainframes?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: roadmap
+    topic_id: future
+    product_id: xsiam
+    text: |
+      Cortex XSIAM does not currently support deployment on legacy mainframes.
+    breadcrumb: ["Cortex XSIAM", "Roadmap"]
+    age_days: 30
+expected:
+  support_kind: unsupported
+  confidence_min: 0.55
+  confidence_max: 0.95
+  min_citation_count: 1
+  require_dc_review: true
+notes: "Confirmed-unsupported floor (0.65) ensures this clears the inconclusive threshold."

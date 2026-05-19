@@ -1,0 +1,34 @@
+case_id: en_inconclusive_contradictions_001
+language: en
+requirement: "Does Cortex XSIAM support UEBA?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_ueba_marketing
+    topic_id: overview
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natively supports UEBA out of the box.
+    breadcrumb: ["Cortex XSIAM", "Marketing"]
+    age_days: 30
+
+  - publication_id: xsiam_release_notes
+    topic_id: known_issues
+    product_id: xsiam
+    text: |
+      Cortex XSIAM does not support UEBA in the current release.
+    breadcrumb: ["Cortex XSIAM", "Release Notes"]
+    age_days: 30
+
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: contradictions
+  confidence_min: 0.0
+  confidence_max: 0.6
+  min_citation_count: 1
+  require_dc_review: true
+
+notes: |
+  Same (product=xsiam, capability=ueba) with opposing support_hints
+  (native vs unsupported). Wave A #3 capability-scoped contradiction
+  scan should fire here.

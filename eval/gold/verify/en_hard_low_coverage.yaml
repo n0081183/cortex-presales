@@ -1,0 +1,23 @@
+case_id: en_hard_low_coverage
+language: en
+requirement: "Does Cortex XSIAM provide UEBA natively?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: marketing_blurb
+    topic_id: overview
+    product_id: xsiam
+    text: |
+      Cortex XSIAM is the next-generation security platform from Palo Alto Networks.
+    breadcrumb: ["Cortex XSIAM"]
+    age_days: 60
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: no_evidence
+  confidence_min: 0.0
+  confidence_max: 0.65
+  min_citation_count: 0
+  require_dc_review: true
+notes: |
+  Marketing copy mentions the product but no extractor fires on it
+  (no native/integration/bundle/partial/negation patterns). No
+  support_hint claims -> gate 4 (no support-hint fired) -> low_confidence.

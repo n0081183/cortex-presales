@@ -1,0 +1,20 @@
+case_id: en_bundle_001_xsiam_includes_soar
+language: en
+requirement: "Are SOAR playbooks included in the standard XSIAM bundle?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_licensing
+    topic_id: bundle_contents
+    product_id: xsiam
+    text: |
+      Cortex XSIAM includes SOAR playbooks in the standard subscription bundle.
+      The bundle ships with playbook automation out of the box.
+    breadcrumb: ["Cortex XSIAM", "Licensing"]
+    age_days: 90
+
+expected:
+  support_kind: bundle
+  confidence_min: 0.45
+  confidence_max: 1.00
+  min_citation_count: 1

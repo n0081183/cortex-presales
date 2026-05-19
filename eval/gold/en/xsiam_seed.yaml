@@ -1,0 +1,36 @@
+# Hand-authored seed gold set for Phase 3 walking skeleton.
+
+version: 1
+language: en
+product_scope: [xsiam]
+
+cases:
+  - id: xsiam_001_ueba_native
+    input: "Does Cortex XSIAM provide native UEBA capabilities?"
+    expected:
+      support_kind: native
+      confidence_band: [0.70, 1.00]
+      citation_url_contains: "docs-cortex.paloaltonetworks.com"
+      citation_min_count: 1
+    notes: "Baseline: XSIAM bundles XDR Pro which includes UEBA."
+
+  - id: xsiam_002_soar_bundle
+    input: "Is SOAR automation included in XSIAM, or does it require a separate XSOAR license?"
+    expected:
+      support_kind: bundle
+      confidence_band: [0.60, 1.00]
+      citation_min_count: 1
+
+  - id: xsiam_003_windows10_agent
+    input: "Does the XSIAM endpoint agent support Windows 10 22H2?"
+    expected:
+      support_kind: native
+      confidence_band: [0.65, 1.00]
+      citation_min_count: 1
+
+  - id: xsiam_004_zos_unsupported
+    input: "Does XSIAM support deploying its endpoint agent on IBM z/OS mainframes?"
+    expected:
+      support_kind: unsupported
+      confidence_band: [0.60, 1.00]
+    notes: "Negative case — verifies negation handling."

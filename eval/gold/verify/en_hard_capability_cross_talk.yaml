@@ -1,0 +1,27 @@
+case_id: en_hard_capability_cross_talk
+language: en
+requirement: "Does Cortex XSIAM provide EDR?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: ueba_doc
+    topic_id: ueba
+    product_id: xsiam
+    text: |
+      Cortex XSIAM natively supports UEBA out of the box.
+    breadcrumb: ["Cortex XSIAM", "UEBA"]
+    age_days: 30
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: capability_mismatch
+  confidence_min: 0.0
+  confidence_max: 0.35
+  min_citation_count: 0
+  require_dc_review: true
+notes: |
+  Wave E item 5: the capability-mismatch gate fires when the requirement
+  asks about a different capability (EDR) than the evidence covers
+  (UEBA), AND the evidence text shares no content tokens with the
+  requirement. Prior to Wave E this case landed at native(~0.55), since
+  native_support_en fired on the chunk's "natively supports" language —
+  the gate was the documented pipeline gap. With the gate, the model
+  correctly declines.

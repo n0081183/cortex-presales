@@ -1,0 +1,14 @@
+nav:
+  verify: "Verify"
+  generate: "Generate"
+  batch: "Batch"
+  sync: "Sync"
+  audit: "Audit"
+banner:
+  offline: "Offline mode — generate and sync are disabled."
+  dc_review_required: "Recommendation requires Cortex Domain Consultant review before customer presentation."
+session:
+  unknown_product: "Unknown product(s): {products}"
+footer:
+  version: "Version {version}"
+  local_only: "Local-only · 127.0.0.1"

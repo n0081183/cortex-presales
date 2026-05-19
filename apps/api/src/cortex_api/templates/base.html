@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cortex Presales{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@1.9.12/dist/htmx.min.js" defer></script>
+</head>
+<body class="bg-zinc-50 text-zinc-900">
+  <header class="border-b border-zinc-200 bg-white">
+    <nav class="mx-auto max-w-5xl flex gap-6 p-4 text-sm font-medium">
+      <a href="/verify" class="hover:underline">{{ t('nav.verify') }}</a>
+      <a href="/generate" class="hover:underline">{{ t('nav.generate') }}</a>
+      <a href="/batch" class="hover:underline">{{ t('nav.batch') }}</a>
+      <a href="/sync" class="hover:underline">{{ t('nav.sync') }}</a>
+      <a href="/audit" class="hover:underline">{{ t('nav.audit') }}</a>
+    </nav>
+  </header>
+  {% if banner %}
+    <div role="alert" class="bg-amber-50 border-y border-amber-200 px-4 py-2 text-sm">
+      {{ banner }}
+    </div>
+  {% endif %}
+  <main class="mx-auto max-w-5xl p-4">{% block main %}{% endblock %}</main>
+  <footer class="mx-auto max-w-5xl px-4 py-8 text-xs text-zinc-500">
+    {{ t('footer.version', version=version) }} · {{ t('footer.local_only') }}
+  </footer>
+</body>
+</html>

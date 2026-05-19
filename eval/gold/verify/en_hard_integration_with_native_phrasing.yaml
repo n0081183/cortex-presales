@@ -1,0 +1,19 @@
+case_id: en_hard_integration_with_native_phrasing
+language: en
+requirement: "Does Cortex XSIAM natively include advanced playbooks?"
+product_scope: ["xsiam"]
+corpus:
+  - publication_id: xsoar_required
+    topic_id: integration
+    product_id: xsiam
+    text: |
+      Cortex XSIAM requires integration with Cortex XSOAR to enable advanced playbooks.
+      The integration must be configured separately from the base platform.
+    breadcrumb: ["Cortex XSIAM", "Playbooks"]
+    age_days: 30
+expected:
+  support_kind: integration
+  confidence_min: 0.45
+  confidence_max: 0.95
+  min_citation_count: 1
+notes: "User asks 'natively'; corpus says 'requires integration'. Integration wins; that's the honest answer."

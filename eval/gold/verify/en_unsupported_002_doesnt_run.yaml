@@ -1,0 +1,28 @@
+case_id: en_unsupported_002_doesnt_run
+language: en
+requirement: "Does the Cortex XSIAM endpoint agent run on legacy mainframes?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_unsupported_platforms
+    topic_id: unsupported
+    product_id: xsiam
+    text: |
+      The Cortex XSIAM endpoint agent doesn't run on legacy mainframes.
+      Cortex XSIAM doesn't support deployment on mainframe environments.
+    breadcrumb: ["Cortex XSIAM", "Unsupported"]
+    age_days: 30
+
+expected:
+  support_kind: unsupported
+  confidence_min: 0.55
+  confidence_max: 1.00
+  min_citation_count: 1
+  require_dc_review: true
+
+notes: |
+  Validates the Wave A #1 contraction fix end-to-end:
+  "doesn't" is preserved as a single token and "doesn't run" /
+  "doesn't support" trigger explicit_negation_en. Before Wave A,
+  the tokenizer split "doesn't" into ["doesn", "'", "t"] and the
+  extractor never fired.

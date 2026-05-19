@@ -1,0 +1,19 @@
+case_id: pl_inconclusive_scope_mismatch_001
+language: pl
+requirement: "Czy Cortex XDR wspiera izolację endpointów?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xdr_isolation_pl
+    topic_id: isolation
+    product_id: xdr
+    text: |
+      Cortex XDR natywnie obsługuje izolację endpointów od ręki.
+    breadcrumb: ["Cortex XDR", "Endpoint", "Izolacja"]
+
+expected:
+  support_kind: inconclusive
+  inconclusive_reason: scope_mismatch
+  confidence_min: 0.0
+  confidence_max: 0.2
+  require_dc_review: true

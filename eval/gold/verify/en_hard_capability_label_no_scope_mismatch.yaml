@@ -1,0 +1,28 @@
+case_id: en_hard_capability_label_no_scope_mismatch
+language: en
+# Wave H item 1 regression guard: the capability label "XDR Pro"
+# contains the product alias "XDR" as a substring. Before the fix,
+# extract tagged the requirement with product "xdr", which then
+# triggered scope_mismatch when product_scope is ["xsiam"]. The fix
+# suppresses product mentions whose span is fully inside a capability
+# mention's span. With the right aliases registered for xdr_pro, the
+# requirement is now correctly scoped to xsiam.
+requirement: "Does Cortex XSIAM provide XDR Pro analytics natively?"
+product_scope: ["xsiam"]
+
+corpus:
+  - publication_id: xsiam_overview
+    topic_id: features
+    product_id: xsiam
+    text: |
+      Cortex XSIAM provides XDR Pro analytics natively, built in to the
+      platform. The XDR Pro tier delivers analytics, UEBA, and identity
+      capabilities out of the box.
+    breadcrumb: ["Cortex XSIAM", "Features"]
+    age_days: 30
+
+expected:
+  support_kind: native
+  confidence_min: 0.45
+  confidence_max: 1.00
+  min_citation_count: 1
